@@ -4,19 +4,77 @@ title: Reference
 slug: /twig/reference
 tags: [Twig, DataPress]
 keywords: [DataPress twig reference]
-description: Reference guide to DataPress Twig global objects, filters and functions, including formatted values, entity references, file/image URLs, Web API queries, and utility helpers.
+description: Reference guide to DataPress Twig tags, global objects, filters and functions, marked Free or Premium.
 ---
+
+This page lists the DataPress Twig tags, global objects, filters and functions. Items marked **Premium** require the premium add-on and an active license (or the grace period).
+
+## Tags
+
+### `form` — Free (custom forms), Premium (`id`)
+
+Renders a form that creates or updates a Dataverse record.
+
+```twig
+{% form entity="contact" mode="create" redirect="/thank-you" %}
+  <form>
+    {# form fields #}
+  </form>
+{% endform %}
+```
+
+| Attribute | Description |
+|---|---|
+| `entity` | Dataverse table logical name. Required. Without it, a syntax error is returned. |
+| `mode` | `create` or `update`. |
+| `record` | Record to update. Required when `mode="update"`. |
+| `noajax` | Submits the form with a regular POST instead of AJAX. |
+| `capture` | Submits through Universal Capture. **Premium.** |
+| `recaptcha` | Enables reCAPTCHA. Requires the reCAPTCHA keys in settings. |
+| `redirect`, `message` | Redirect target and success message after submission. |
+| `id` | Power Apps form registered in DataPress. **Premium.** |
+
+Flags without a value, such as `recaptcha`, are treated as `true`.
+
+See [Custom Forms](/forms/custom-forms).
+
+### `view` — Premium
+
+Renders a Dataverse view. Without an active Dataverse connection, a warning is shown instead of the block.
+
+### `fetchxml` — Free
+
+Runs a FetchXML query and stores the result in the variable named by `collection`.
+
+```twig
+{% fetchxml cache="PT1H" collection="contacts" %}
+  <fetch top="10">
+    <entity name="contact">
+      <attribute name="fullname" />
+    </entity>
+  </fetch>
+{% endfetchxml %}
+
+{% for contact in contacts %}
+  <div>{{ contact.Attributes.fullname }}</div>
+{% endfor %}
+```
+
+| Attribute | Description |
+|---|---|
+| `collection` | Name of the variable that holds the result. Required. |
+| `cache` | Cache duration in ISO 8601 format, for example `PT1H`. |
 
 ## Global Objects
 
-### `binding` — Current Page-Bound Record  
+### `binding` — Current Page-Bound Record — Premium
 
 - `is_bound`
-- `reference` — lightweight entity reference
-- `record` — full entity data (slower)
-- `currentrecord` — legacy alias (use only for backward compatibility)
+- `reference`: lightweight entity reference
+- `record`: full entity data (slower)
+- `currentrecord`: legacy alias, use only for backward compatibility
 
-### `user` — Current User Information
+### `user` — Current User Information — Premium
 
 - `is_bound`
 - `reference`
@@ -25,36 +83,38 @@ description: Reference guide to DataPress Twig global objects, filters and funct
 - `timezone`
 - `locale`
 
-**Performance tip:** prefer `.reference` unless the full record is needed.
+**Performance tip:** use `.reference` unless you need the full record.
 
-### `entities` — Any Record by Table & GUID
-
-Example:
+### `entities` — Any Record by Table and GUID — Free
 
 ```twig
 {{ entities.contact["GUID"]["fullname"] }}
 ```
 
-
 ## Filters
 
-DataPress (Dataverse Integration) provides several Dataverse-specific and general purpose Twig filters.
+DataPress provides several Dataverse-specific and general-purpose Twig filters.
 
-- `formatted_value( attributeName )` -- returns the formatted value of the filtered entity record as reported by Dataverse. Returns the entity record attribute value if no formatted value available.  
- E.g. `record|formatted_value( "preferredappointmenttimecode" )`
-- `to_entity_reference` -- converts an Entity object, or an EntityReference-like object to a strongly typed EntityReference object. For an EntityReference-like object, the filter expects `LogicalName` (required), `Id` and `Name` keys.  
- E.g. `record|to_entity_reference` or `{ "LogicalName": "contact", "Id": "00000000-0000-0000-0000-000000000000" }`
-- `add_query( queryName, queryValue )` -- adds a GET query argument to the filtered URL, honors the already existing query string which allows piping.
-- `wpautop` -- see [WordPress wpautop() docs](https://developer.wordpress.org/reference/functions/wpautop/).
+- `formatted_value( attributeName )`: returns the formatted value of the attribute as reported by Dataverse. If no formatted value is available, returns the raw attribute value.
+  ```twig
+  {{ record|formatted_value( "preferredappointmenttimecode" ) }}
+  ```
+- `to_entity_reference`: converts an Entity object or an EntityReference-like object into an EntityReference object. For an EntityReference-like object, provide the `LogicalName` (required), `Id` and `Name` keys.
+  ```twig
+  {{ record|to_entity_reference }}
+  {{ { "LogicalName": "contact", "Id": "00000000-0000-0000-0000-000000000000" }|to_entity_reference }}
+  ```
+- `add_query( queryName, queryValue )`: adds a GET argument to the URL and keeps the existing query string, so filters can be chained.
+- `wpautop`: applies [WordPress wpautop()](https://developer.wordpress.org/reference/functions/wpautop/).
 
 ## Functions
 
-### image_url
+### `image_url` — Free
 
-- `image_url()` - returns URL to the image stored in the specified Dataverse image column. 
+Returns the URL of the image stored in a Dataverse image column.
 
 ```twig
-- image_url(
+{{ image_url(
     record,
     column,
     isThumb,
@@ -63,15 +123,15 @@ DataPress (Dataverse Integration) provides several Dataverse-specific and genera
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "max-age=604800"
     }
-) 
+) }}
 ```
 
-### file_url
+### `file_url` — Free
 
-- `file_url()` - returns download URL for the file stored in the specified Dataverse file column. 
+Returns the download URL of the file stored in a Dataverse file column.
 
 ```twig
-- file_url(
+{{ file_url(
     record,
     column,
     {
@@ -79,61 +139,44 @@ DataPress (Dataverse Integration) provides several Dataverse-specific and genera
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": "max-age=604800"
     }
-)
+) }}
 ```
- 
-### last_error
 
-- `last_error()` - returns last error generated by the Twig provider.
+### `last_error` — Free
 
-### entity_url
+Returns the last error generated by the Twig provider.
 
-- `entity_url( record, postId = null )` -- returns URL to the website page with the given entity record bound to it. Uses [Table Binding](/binding/table-binding) feature. If more than one WordPress post is bound to the table, you can pass post ID to link to a different page instead.
+### `entity_url` — Premium
 
-### retrieve_multiple
+`entity_url( record, postId = null )` returns the URL of the website page bound to the record through [Table Binding](/binding/table-binding). If more than one WordPress post is bound to the table, pass a post ID to link to a specific page.
 
-- `retrieve_multiple()` - retrieve Dataverse records using Web API twig functions
+### `retrieve` — Premium
 
-**Parameters:**
+Retrieves a single Dataverse record through the Web API.
 
-**entity**: This specifies the name of the entity from which records are being retrieved. In this case, the entity is contact.
+| Parameter | Description |
+|---|---|
+| `entity` | Logical name of the table. |
+| `select` | Columns to return. |
+| `guid` | Record ID. |
+| `expand` | Related records to include, for example `parentcustomerid_account($select=name,telephone1,accountid)` or `transactioncurrencyid($select=isocurrencycode)`. |
 
-**select**: A list of the fields to be returned for each record. Here, the columns specified are fullname and ownerid.
+### `retrieve_multiple` — Premium
 
-**filter**: This parameter is used to filter the records based on specified value.
+Retrieves a list of Dataverse records through the Web API.
 
-**order**: Specifies the ordering of the returned records. The key is the column logical name and the value is the sort direction.
-
-**expand**: Used to include related entities or additional data from related entities in the results. This parameter can help fetch detailed information from linked entities. Other examples:
-
-- parentcustomerid_account($select=name,telephone1,accountid)
-- transactioncurrencyid($select=isocurrencycode).
-
-**top**: Limits the number of records returned. Here, it is set to 2, meaning only the top 2 records will be returned.
-
-**includeCount**: This should be a boolean value. If set to true, the total record count can be retrieved using `{{ records.TotalRecordCount }}`. In this example, it is set to null, meaning the count is not included.
-
-**skip**: Specifies the records to skip. It is set to null here, meaning no records are skipped.
-
-**skipToken**: Used for pagination. When set to null, it indicates there is no token used for skipping records.
-
-### retrieve
-
-- `retrieve()` - retrieve a single Dataverse record using Web API twig functions
-
-**Parameters:**
-
-**entity**: This specifies the name of the entity from which records are being retrieved.
-
-**select**: A list of the fields to be returned for a record.
-
-**guid**: This parameter is used to filter the record by id. 
-
-**expand**: Used to include related entities or additional data from related entities in the results. This parameter can help fetch detailed information from linked entities. Other examples:
-- parentcustomerid_account($select=name,telephone1,accountid) 
-- transactioncurrencyid($select=isocurrencycode).
+| Parameter | Description |
+|---|---|
+| `entity` | Logical name of the table. |
+| `select` | Columns to return. |
+| `filter` | Filter condition for the records. |
+| `order` | Sort order. The key is the column logical name, and the value is the direction. |
+| `expand` | Related records to include, same syntax as in `retrieve`. |
+| `top` | Maximum number of records to return. |
+| `includeCount` | Boolean. If `true`, the total count is available as `{{ records.TotalRecordCount }}`. |
+| `skip` | Number of records to skip. |
+| `skipToken` | Pagination token. Use `null` when no token is needed. |
 
 :::tip
-
-[Examples of using **retrieve()** and **retrieve_multiple()**](/knowledge-base/retrieve-records)
+See [examples of using retrieve() and retrieve_multiple()](/knowledge-base/retrieve-records).
 :::
