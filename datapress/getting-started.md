@@ -111,7 +111,7 @@ Do not change the timezone for your app user. If you do, you may encounter undef
 
 ## Set authentication keys
 
-If the ICDS_AUTH_KEY is not explicitly defined, it will be generated automatically. However, the ICDS_FORM_AUTH_KEY must be set manually.
+`ICDS_AUTH_KEY` is generated automatically only when the plugin is activated without an existing connection. Plugin updates do not run activation, so a site connected before version 2.67 may still rely on WordPress `AUTH_KEY`. If you do not define `ICDS_AUTH_KEY`, the plugin uses the first 32 characters of `AUTH_KEY` to encrypt the client secret. Changing the salts then breaks the Dataverse connection. Define `ICDS_AUTH_KEY` explicitly. `ICDS_FORM_AUTH_KEY` must also be set manually.
 
 Both keys can be updated at any time without disconnecting the integration. For security and compatibility, each key should be at least 32 characters long.
 
