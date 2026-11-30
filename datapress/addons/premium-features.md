@@ -84,44 +84,43 @@ Once the license is successfully applied, the section will display **License sta
 
 ### Configure DataPress Solution
 
-The DataPress Solution must be installed in Dataverse before any premium features can work. This is a mandatory step.
+The DataPress Solution must be installed in Dataverse before you use premium features that depend on it.
 
-When the plugin is connected to CRM, and you can start building the integration.
-Then you will see that you have been connected to your environment.
-The `Site Registration in Dataverse` paragraph will appeare at the bottom of the page.
-Click `Add registration`. In that case you will see `Site Registration in Dataverse: Registered` status and can open Connection details.
-If you click the `Add registration` button at the moment of plugin connection you can skip `Configure DataPress Solution` paragraph. Or anyway you can configure Dataverse Solution instead of clicking `Add registration`.
+1. Download the latest [DataPress solution](https://wpab.alexacrm.com/release/WordPressIntegration_managed.zip).
+2. Sign in to https://make.powerapps.com.
+3. Select **Solutions**, click **Import solution**, and import the downloaded file into your Dataverse / Dynamics 365 instance.
 
-You can skip this paragraph if you click the `Add registration` button at the moment of plugin connection.
+:::info Site registration is optional
+Register your site if you use **portal features** or need **access to WordPress users from Dataverse** (for example, through the **WordPress Users** table). If neither applies, you can skip the steps below.
+:::
+
+**To add a site registration:**
+
+4. Select **Apps**, then select **WordPress**.
+5. In the app, select **WordPress Sites** from the left menu.
+6. Select **+ New** and enter the following information:
+   - **Name**: &lt;your WordPress site name&gt;.
+   - **URL**: &lt;your WordPress site URL&gt;.
+   - **Is Default?**: Yes.
+   - **Login**: login name or email of the admin WordPress user you selected earlier.
+   - **Password**: application password you created earlier.
+7. Save the row. At the top of the page you will see the "Successfully connected to the site" message.
+
+<div class="text--center">
+<img src="/images/wp-site.png" width="700" alt="WP site"/>
+</div>
 
 :::tip
 
 When adding a registration, you may encounter a **403 Forbidden** error. This typically indicates a **permissions issue** with your app user.
 
 **Quick diagnosis:**
-- If the error mentions the **Password field** → your app user needs access to the "WordPress Site Password" column security profile
-- If error details are unclear → check the **toolkit error output** first (often contains the exact field causing the issue)
+- If the error mentions the **Password field**, your app user needs access to the "WordPress Site Password" column security profile.
+- If error details are unclear, check the **toolkit error output** first (often contains the exact field causing the issue).
 
 **Solution:** Follow [these steps](/knowledge-base/add-registration) to resolve the permissions issue and add your app user to the required security profiles.
 
 :::
-
-1. Download latest [DataPress solution](https://wpab.alexacrm.com/release/WordPressIntegration_managed.zip). 
-2. Sign in into https://make.powerapps.com.
-3. Select **Solutions** then click **Import solution** and import downloaded solution(from step 1) into your Dataverse / Dynamics 365 instance.
-4. Select **Apps** then select **WordPress**.
-5. In the app, from lhe left menu select **WordPress Sites** tab.
-6. Select **+ New** and enter the following information:
-   - **Name**: &lt;your WordPress site name&gt;. 
-   - **URL**: &lt;your WordPress site URL&gt;.
-   - **Is Default?**: Yes.
-   - **Login**: login name or email of the admin WordPress user you selected earlier.
-   - **Password**: application password you created earlier.
-7. Save the row (at the top of the page you will see "Successfully connected to the site" message).
-
-<div class="text--center"> 
-<img src="/images/wp-site.png" width="700" alt="WP site"/>
-</div>
 
 ### Install WordPress Premium Solution
 
