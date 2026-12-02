@@ -86,7 +86,7 @@ Once the license is successfully applied, the section will display **License sta
 
 The DataPress Solution must be installed in Dataverse before you use premium features that depend on it.
 
-1. Download the latest [DataPress solution](https://wpab.alexacrm.com/release/WordPressIntegration_managed.zip).
+1. Download the latest [DataPress solution](https://github.com/alexacrm/datapress/releases/latest/download/WordPressIntegration_managed.zip).
 2. Sign in to https://make.powerapps.com.
 3. Select **Solutions**, click **Import solution**, and import the downloaded file into your Dataverse / Dynamics 365 instance.
 
