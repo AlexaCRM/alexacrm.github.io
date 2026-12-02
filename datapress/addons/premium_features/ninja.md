@@ -1,10 +1,10 @@
 ---
 title: Ninja Forms
-sidebar_position: 4
+sidebar_position: 6
 premium: true
-sidebar_class_name: hidden
+slug: /addons/ninja
 tags:
-    - Ninja
+    - Ninja Forms
     - DataPress
 ---
 
@@ -24,9 +24,9 @@ export const Highlight = ({children, color}) => (
   </span>
 );
 
-<Highlight color="#25c2a0">Premium feature! This feature is available in the addon to the premium extension.</Highlight>
+<Highlight color="#567bbf">Premium feature! This feature is available in the addon to the premium extension.</Highlight>
 
-Our plugin supports Ninja Forms. So you can use it instead of our Custom or Power Apps forms
+Our plugin supports Ninja Forms. So you can use it instead of HTML or Power Apps forms
 
 When you create a form you need to map fields to the Dataverse columns. Please follow these steps:
 
@@ -55,3 +55,21 @@ Also you can use fetchXML filter:
 		<condition attribute="address1_city" operator="eq" value="Sydney" />
    </filter>
 ```
+
+## Universal Capture
+
+Universal Capture is an alternative submission method. Instead of writing records directly to Dataverse tables, it sends submissions to a dedicated capture table for processing in the background. Use it when you need reliable data collection and automation across several tables. Read [Form Submission Methods](/forms/forms-general) to compare it with Send To Dataverse.
+
+Universal Capture is a premium feature.
+
+To use it, add the form action in **Emails & Actions**:
+
+1. Open the `Emails & Actions` tab.
+2. Click `Add new action`.
+3. Choose `Dataverse Form Capture` instead of `Send to Dataverse`.
+4. Map the Ninja Forms fields to the capture columns.
+5. Click `Done`, then copy the shortcode from the Forms tab.
+
+:::note
+Universal Capture routes data through an intermediary table, so it is less suitable for direct record updates. Use `Send to Dataverse` for editing existing records.
+:::
