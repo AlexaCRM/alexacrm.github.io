@@ -93,7 +93,7 @@ Here are some of the key flags:
 
 [More details for view](/views)
 
-[More details for HTML forms](/forms/custom-forms-details/#datetime-fields-in-custom-forms)
+[More details for HTML forms](/forms/html-forms-details/#datetime-fields-in-html-forms)
 
 [More details for Elementor](/addons/elementor/#how-to-create-a-field-for-a-date-time-column)
 

@@ -36,7 +36,7 @@ Renders a form that creates or updates a Dataverse record.
 
 Flags without a value, such as `recaptcha`, are treated as `true`.
 
-See [Custom Forms](/forms/custom-forms).
+See [Custom Forms](/forms/html-forms).
 
 ### `view` — Premium
 

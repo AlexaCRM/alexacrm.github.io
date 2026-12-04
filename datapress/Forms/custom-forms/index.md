@@ -1,7 +1,7 @@
 ---
 title: HTML Forms Overview
 sidebar_position: 1
-slug: /forms/custom-forms
+slug: /forms/html-forms
 tags:
   - Form
   - DataPress
