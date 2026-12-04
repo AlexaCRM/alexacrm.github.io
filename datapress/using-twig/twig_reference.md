@@ -7,7 +7,7 @@ keywords: [DataPress twig reference]
 description: Reference guide to DataPress Twig tags, global objects, filters and functions, marked Free or Premium.
 ---
 
-This page lists the DataPress Twig tags, global objects, filters and functions. Items marked **Premium** require the premium add-on and an active license (or the grace period).
+This page lists the DataPress Twig tags, global objects, filters and functions. Items marked **Premium** require the premium add-on, an active license (or the grace period), and the [DataPress Solution installed in Dataverse](/premium-features#configure-datapress-solution). Availability also depends on your plan; see the [Premium feature comparison](/premium-edition/).
 
 ## Tags
 
