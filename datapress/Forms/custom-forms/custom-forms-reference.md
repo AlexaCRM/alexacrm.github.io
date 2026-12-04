@@ -1,7 +1,7 @@
 ---
 title: HTML Forms Details
 sidebar_position: 2
-slug: /forms/custom-forms-details
+slug: /forms/html-forms-details
 tags:
   - Form
   - DataPress
@@ -20,7 +20,7 @@ description: Features of working with different types of fields.
 
 ## How submission works (important note)
 
-DataPress processes submissions using the HTML form **submit** event (standard browser behavior). [1](https://docs.alexacrm.com/forms/custom-forms/)[3](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event)  
+DataPress processes submissions using the HTML form **submit** event (standard browser behavior). [1](https://docs.alexacrm.com/forms/html-forms/)[3](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event)  
 
 Make sure your markup contains a real `<form>...</form>` element, because [submission is tied to the form itself](https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/submit_event)
 
@@ -39,7 +39,7 @@ Use these parameters in the opening Twig tag:
 | **keep**      | boolean          | Keeps the form visible after a successful submission (`false` by default; form collapses). |
 | **keep_data** | boolean          | Keeps form field values after a successful submission (`false` by default; values are cleared). |
 
-[Examples](/forms/custom-forms-example)
+[Examples](/forms/html-forms-example)
 
 ---
 
@@ -70,9 +70,9 @@ Read more: [reCAPTCHA support](/forms/recaptcha/)
 When you fill date fields manually in an HTML form, use these formats:
 
 - **Date Only**: `yyyy-mm-dd` or `yyyy/mm/dd`  
-  Example: `2023-01-20` or `2023/01/20` [1](https://docs.alexacrm.com/forms/custom-forms-details/#datetime-fields-in-custom-forms)  
+  Example: `2023-01-20` or `2023/01/20` [1](https://docs.alexacrm.com/forms/html-forms-details/#datetime-fields-in-html-forms)  
 - **Date Time**: `yyyy-mm-ddThh:mm`  
-  Example: `2023-01-20T12:30` [1](https://docs.alexacrm.com/forms/custom-forms-details/#datetime-fields-in-custom-forms)  
+  Example: `2023-01-20T12:30` [1](https://docs.alexacrm.com/forms/html-forms-details/#datetime-fields-in-html-forms)  
 
 ### Time zone behavior
 

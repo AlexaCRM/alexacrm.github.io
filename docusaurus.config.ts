@@ -102,6 +102,18 @@ const config: Config = {
             to: '/binding/fields', 
             from: ['/integration-cds/fields-binding'],
           },
+          {
+            to: '/forms/html-forms', 
+            from: ['/forms/custom-forms'],
+          },
+          {
+            to: '/forms/html-forms-example', 
+            from: ['/forms/custom-forms-example'],
+          },
+          {
+            to: '/forms/html-forms-details', 
+            from: ['/forms/custom-forms-details'],
+          },          
         ],
       }
     ],
