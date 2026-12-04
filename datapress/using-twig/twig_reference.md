@@ -25,8 +25,8 @@ Renders a form that creates or updates a Dataverse record.
 
 | Attribute | Description |
 |---|---|
-| `entity` | Dataverse table logical name. Required. Without it, a syntax error is returned. |
-| `mode` | `create` or `update`. |
+| `entity` | Dataverse table logical name. Required for html forms; not required when using a registered Power Apps form via `id`. |
+| `mode` | `create` or `update`. Required for html forms. |
 | `record` | Record to update. Required when `mode="update"`. |
 | `noajax` | Submits the form with a regular POST instead of AJAX. |
 | `capture` | Submits through Universal Capture. **Premium.** |
