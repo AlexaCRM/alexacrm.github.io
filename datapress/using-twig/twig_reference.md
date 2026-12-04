@@ -55,8 +55,8 @@ Runs a FetchXML query and stores the result in the variable named by `collection
   </fetch>
 {% endfetchxml %}
 
-{% for contact in contacts %}
-  <div>{{ contact.Attributes.fullname }}</div>
+{% for contact in contacts.results.entities %}
+  <div>{{ contact["fullname"] }}</div>
 {% endfor %}
 ```
 
