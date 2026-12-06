@@ -1,7 +1,7 @@
 ---
 title: HTML Forms Examples
 sidebar_position: 3
-slug: /forms/custom-forms-example
+slug: /forms/html-forms-example
 tags:
   - Form
   - DataPress
