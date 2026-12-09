@@ -71,7 +71,9 @@ Twig templates go here...
 
 Configure entity binding for the page as described in [Entity binding](./binding.md). If the page is bound to an entity, and the respective entity record is found in the CRM, that record will be available as a global `currentrecord` object in Twig templates.
 
+```twig
 {{ currentrecord.name }}
+```
 
 :::note
 
