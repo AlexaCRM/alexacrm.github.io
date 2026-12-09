@@ -49,11 +49,17 @@ You can use attribute values from the current entity record to set up `parameter
 
 ## Using bound entities with Twig templates
 
-To surface a value for the currently visited entity record, use the `currentrecord` object. More details are available in the [Twig templates documentation](./twig.md).
+To surface a value for the currently visited entity record, use the currentrecord object. More details are available in the [Twig templates documentation](./twig.md).
 
 ```php
 {{ currentrecord.name }}
 ```
+
+:::info
+
+ The `currentrecord` object only contains columns that were explicitly referenced in your Twig template. If you need to access additional columns later, or if you're passing `currentrecord` to a form, consider the performance notes in the Twig documentation.
+
+:::
 
 ## Using bound entities with raw PHP
 
