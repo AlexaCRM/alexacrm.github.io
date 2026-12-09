@@ -31,7 +31,8 @@ Twig syntax is explained in [Twig documentation](https://twig.symfony.com/doc/2.
 - `entities` -- access to any entity record by ID. See [Access to records by ID](#access-to-records-by-id)
 - `entities_list` -- map of all entities in the CRM (logical name -> display name)
 - `metadata` -- access to entity metadata
-- `currentrecord` -- access to the bound entity record. See [Entity binding](#entity-binding)
+- `currentrecord` -- access to the bound entity record. See [Entity binding](#entity-binding). 
+Referencing specific entity columns in Twig will restrict data retrieval to only those columns. If no columns are referenced, the entire record will be retrieved. This behavior is intentional for performance optimization.
 - `now` -- time in unixtime format (integer) when Twig was initialized
 - `request` -- stores request-related data
   - `params` -- map of cookies, POST and GET values. The latter values override the former
@@ -70,9 +71,17 @@ Twig templates go here...
 
 Configure entity binding for the page as described in [Entity binding](./binding.md). If the page is bound to an entity, and the respective entity record is found in the CRM, that record will be available as a global `currentrecord` object in Twig templates.
 
-```php
 {{ currentrecord.name }}
+
+:::note
+
+When you reference specific columns in your Twig template, only those columns will be retrieved from Dataverse. If you need to access columns that weren't referenced during the initial rendering, the entire record must be retrieved again. For example:
+
+```twig
+{{ currentrecord.firstname }}  {# Only 'firstname' column is retrieved #}
+{{ currentrecord.emailaddress1 }}  {# Only 'emailaddress1' column is retrieved #}
 ```
+:::
 
 ### User binding
 
@@ -254,6 +263,14 @@ If the `name` attribute is specified, the plugin will render a CRM form, and exp
 - `record` -- record object
 
 The default form template is located in `templates/twig/form.twig`. If you need to create a new form template, please refer to it.
+
+:::warning
+
+When using `currentrecord` as the record parameter value, be aware that only the columns referenced in your Twig template will be included in the record object. This may cause unexpected behavior if the form requires columns that weren't referenced elsewhere.
+
+**Recommended Workaround:** To ensure the form receives a complete record with all columns, pass the record ID instead.
+This forces a fresh retrieval of the entire record from Dataverse, ensuring all columns are available to the form.
+:::
 
 #### Displaying custom forms
 
