@@ -270,8 +270,7 @@ The default form template is located in `templates/twig/form.twig`. If you need 
 
 When using `currentrecord` as the record parameter value, be aware that only the columns referenced in your Twig template will be included in the record object. This may cause unexpected behavior if the form requires columns that weren't referenced elsewhere.
 
-**Recommended Workaround:** To ensure the form receives a complete record with all columns, pass the record ID instead.
-This forces a fresh retrieval of the entire record from Dataverse, ensuring all columns are available to the form.
+**Recommended Workaround:** To ensure the form receives a complete record with all columns, pass the record ID instead. This forces a fresh retrieval of the entire record from Dataverse, ensuring all columns are available to the form. You can use `currentrecord.id` on bound pages, for example, `record=currentrecord.id`. 
 :::
 
 #### Displaying custom forms
