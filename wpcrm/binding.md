@@ -61,9 +61,6 @@ To surface a value for the currently visited entity record, use the currentrecor
 
 :::
 
-To surface a value for the currently visited entity record, use the `currentrecord` object. More details are available in the [Twig templates documentation](./twig.md).
-
-
 ## Using bound entities with raw PHP
 
 In some situations you might want to just write some plain PHP code in order to surface some data on the page. `\AlexaCRM\WordpressCRM\Binding` does all the heavy lifting for you. To access it, use the `ACRM()->binding` shorthand.
