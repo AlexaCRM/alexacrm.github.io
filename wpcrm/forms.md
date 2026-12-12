@@ -13,6 +13,8 @@ tags:
 
 This feature has been deprecated! Please use Twig templates. Twig provides richer opportunities for programmed page templates.
 
+For handling datetime fields, consider using the `datetime()` function and other timezone features available in [Twig templates](./twig.md). The plugin automatically handles timezone conversion for fields with UserLocal behavior.
+
 :::
 
 *Dynamics CRM Integration* allows you to work with Dynamics CRM data using forms. Forms perform basic operations such as Create, Update, and Read.
@@ -128,4 +130,50 @@ Premium feature! This feature is available in the premium extension.
 
 :::
 
+## DateTime and timezone handling
+
+:::info
+
+For better datetime handling and timezone support, Twig templates are recommended. See [Twig datetime functions](./twig.md#timezone-handling) for more details.
+
+:::
+
+When rendering forms with datetime fields that have `UserLocal` behavior, the plugin automatically handles timezone conversion. The form will:
+
+1. Display datetime values in the viewer's timezone (determined by user profile, browser, or site settings)
+2. Convert submitted datetime values back to UTC before sending to Dataverse
+
+**DateTime field binding:**
+
+For custom forms (without a CRM form), you can use datetime binding syntax to link form inputs to datetime columns:
+
+- **Date and time:** Use separate inputs for date and time, bound with `:date` and `:time` suffixes
+  - Date input: `name="scheduledstart:date"`
+  - Time input: `name="scheduledstart:time"`
+  - The plugin merges them into a full datetime in the viewer's local time, then converts to UTC
+
+- **Date only:** Use date input with `:date` suffix
+  - Date input: `name="birthdate:date"`
+
+- **Time only:** Use time input with `:time` suffix
+  - Time input: `name="duration:time"`
+
+Example custom form with datetime binding:
+
+```html
+{% form entity="opportunity" mode="create" required=["name", "scheduledstart"] %}
+<form method="POST">
+  <input name="name" required placeholder="Opportunity Name">
+  
+  <label>Estimated Close Date and Time (viewer's timezone)</label>
+  <input type="date" name="estimatedclosedate:date" required>
+  <input type="time" name="estimatedclosedate:time">
+  
+  <button type="submit">Create Opportunity</button>
+  <input type="hidden" name="_key" value="{{form.key}}">
+</form>
+{% endform %}
+```
+
+The plugin will convert the submitted values from the viewer's local time to UTC before sending to Dataverse.
 Similar to `currentuser`, you can put any record field value into the form field by using dot notation. E.g., `{firstname:currentuser.firstname}{lastname:currentuser.lastname}` will set `firstname` and `lastname` in the form to the values of the current user record's `firstname` and `lastname`.

@@ -55,6 +55,26 @@ To surface a value for the currently visited entity record, use the `currentreco
 {{ currentrecord.name }}
 ```
 
+**Working with datetime fields:**
+
+For datetime columns with `UserLocal` behavior, the plugin automatically converts values to the viewer's timezone:
+
+```php
+{# Display a UserLocal datetime in the viewer's timezone #}
+{{ datetime(currentrecord, 'scheduledstart')|date('Y-m-d H:i') }}
+
+{# Use the HTML <time> element for better browser support #}
+{{ local_time_tag(currentrecord, 'scheduledstart') }}
+
+{# Get the DateTimeImmutable object for custom formatting #}
+{% set scheduled = datetime(currentrecord, 'scheduledstart') %}
+{% if scheduled %}
+  Next scheduled: {{ scheduled|date('F j, Y \\a\\t H:i') }}
+{% endif %}
+```
+
+For more details on datetime handling and timezone configuration, see the [DateTime and timezones documentation](./knowledge_base/datetime-and-timezones.md).
+
 ## Using bound entities with raw PHP
 
 In some situations you might want to just write some plain PHP code in order to surface some data on the page. `\AlexaCRM\WordpressCRM\Binding` does all the heavy lifting for you. To access it, use the `ACRM()->binding` shorthand.

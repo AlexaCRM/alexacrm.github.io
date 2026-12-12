@@ -31,8 +31,13 @@ Twig syntax is explained in [Twig documentation](https://twig.symfony.com/doc/2.
 - `entities` -- access to any entity record by ID. See [Access to records by ID](#access-to-records-by-id)
 - `entities_list` -- map of all entities in the CRM (logical name -> display name)
 - `metadata` -- access to entity metadata
-- `currentrecord` -- access to the bound entity record. See [Entity binding](#entity-binding)
+- `currentrecord` -- access to the bound entity record. See [Entity binding](#entity-binding). **DateTime columns with UserLocal behavior are automatically converted to the viewer's timezone.**
 - `now` -- time in unixtime format (integer) when Twig was initialized
+- `viewer` -- viewer timezone information
+  - `timezone` -- the resolved timezone for the current viewer (IANA string or ±HH:MM)
+  - `timezone_source` -- how the timezone was resolved: `override`, `user`, `browser`, or `site`
+- `site.timezone` -- the site's timezone as an IANA string or ±HH:MM (always valid; e.g., `Europe/London` or `+05:30`)
+- `user.timezone` -- the authenticated user's timezone (IANA string, ±HH:MM, or `null` if not set)
 - `request` -- stores request-related data
   - `params` -- map of cookies, POST and GET values. The latter values override the former
   - `path` -- raw path to the page
@@ -44,15 +49,46 @@ Twig syntax is explained in [Twig documentation](https://twig.symfony.com/doc/2.
 - `crm` -- CRM-related parameters
   - `connected` -- *(boolean)* tells whether the site is connected to CRM
 
+### Timezone handling
+
+Dataverse is called as the application user, whose timezone is UTC. The plugin automatically converts dates to and from the viewer's timezone, which is determined in this order:
+
+1. An explicit override (e.g., a function argument)
+2. The authenticated user's timezone (if set in their profile)
+3. The browser's timezone (if opted in through the `ICDS_BROWSER_TIMEZONE` setting)
+4. The site's timezone
+
+The resolved timezone is available as `viewer.timezone`. Most templates do not need to specify a timezone, because the Twig environment's timezone is automatically set to the viewer's timezone.
+
+**DateTime behaviors and timezones:**
+
+Only columns with `UserLocal` behavior are converted. Other behaviors represent fixed clock times or calendar dates and are never shifted:
+
+- **UserLocal (DateAndTime):** A moment in time, stored in UTC, shown in the viewer's timezone.
+- **UserLocal (DateOnly):** Midnight in the user's timezone (Dataverse concept; shown as a calendar date).
+- **TimeZoneIndependent (any):** A fixed clock time, shown as-is in the viewer's timezone.
+- **DateOnly:** A calendar date, shown as-is.
+
+For example, `scheduledstart = 2026-07-01T09:00:00Z` with UserLocal behavior shows as 09:00 UTC, 10:00 BST (London), 05:00 EDT (New York), or 19:00 AEST (Sydney), depending on the viewer's timezone.
+
 ## Functions
 
 - `entityUrl(entityName, entityId)` -- builds an URL leading to the page marked as "Default for views"
 - `attachmentUrl(attachmentId)` -- builds an URL leading to the attachment download page. File download is triggered and a "Save As" dialog is displayed after visiting the link
+- `datetime(record, 'attributeName', tz = null)` -- returns a `DateTimeImmutable` for a Dataverse datetime column. The timezone defaults to the viewer's timezone if not specified. Use `null` for the returned value if the column is empty. Supports link-entity columns using dot notation.
+- `viewer_range('today' | 'yesterday' | 'tomorrow' | 'this-week' | 'last-week' | 'this-month' | 'last-month' | 'last-x-days', n = null)` -- returns UTC boundaries (start and end as ISO 8601 strings) for the viewer's local period. Use this with FetchXML to query dates in the viewer's timezone.
+- `local_time_tag(record, 'attributeName', style = 'medium')` -- returns an HTML `<time>` element with the datetime value. The server renders it in the viewer's timezone. Useful for full-page caches, because the client-side script uses the browser's timezone if the browser cookie is available.
 
 ## Filters
 
 - `url|add_query(argName, argValue)` -- adds a query argument to the given URL
 - `content|wpautop` -- filters the given content through the [`wpautop()`](https://codex.wordpress.org/Function_Reference/wpautop) WordPress function
+- `convert_timezone(tz = null)` -- converts a raw datetime string to a specified timezone (default: viewer timezone). Returns a string in ISO 8601 format.
+- `timezone_offset(tz = null)` -- returns the UTC offset for a timezone as a string (e.g., `+05:30`). Returns `null` if the timezone is invalid.
+- `convert_to_utc(tz = null)` -- converts a local datetime string to UTC. Returns a string in ISO 8601 format.
+- `convert_from_utc(tz = null)` -- converts a UTC datetime string to a timezone. Returns a string in ISO 8601 format.
+
+Note: The `convert_*` and `timezone_offset` filters now return their values instead of echoing them, making them chainable and assignable. Invalid timezone values are accepted in a backward-compatible form (e.g., `UTC+5`, `+5:30`).
 
 ## Examples
 
@@ -72,6 +108,39 @@ Configure entity binding for the page as described in [Entity binding](./binding
 
 ```php
 {{ currentrecord.name }}
+```
+
+**DateTime and timezone examples:**
+
+Datetime columns with `UserLocal` behavior are automatically converted to the viewer's timezone:
+
+```php
+{# Display a UserLocal datetime in the viewer's timezone #}
+{{ datetime(currentrecord, 'scheduledstart')|date('Y-m-d H:i') }}
+
+{# Display as an HTML <time> tag for better browser support (useful for cached pages) #}
+{{ local_time_tag(currentrecord, 'scheduledstart') }}
+
+{# Get the datetime as a PHP DateTimeImmutable object #}
+{% set scheduled = datetime(currentrecord, 'scheduledstart') %}
+{% if scheduled %}
+  Next scheduled: {{ scheduled|date('F j, Y \\a\\t H:i') }}
+{% endif %}
+
+{# Query records within viewer's local date range #}
+{% set range = viewer_range('today') %}
+{% fetchxml collection="tasks" %}
+<fetch version="1.0" output-format="xml-platform" mapping="logical">
+  <entity name="task">
+    <attribute name="subject" />
+    <attribute name="createdon" />
+    <filter type="and">
+      <condition attribute="createdon" operator="ge" value="{{ range.start }}" />
+      <condition attribute="createdon" operator="lt" value="{{ range.end }}" />
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
 ```
 
 ### User binding

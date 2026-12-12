@@ -106,6 +106,40 @@ Enable and configure reCAPTCHA in forms using the Forms tab.
 
 In the Messages section you can configure various messages that the plugin prints out on the web site.
 
+## Timezone settings
+
+Configure how the plugin handles timezone conversion for datetime fields:
+
+**Browser timezone detection (ICDS_BROWSER_TIMEZONE)**
+
+If enabled, the plugin will attempt to detect the viewer's timezone using a browser cookie. This is useful when:
+
+- Users are not authenticated (no user profile timezone available)
+- The site timezone is not accurate for your audience
+- You want per-visitor timezone precision for cached pages
+
+To enable browser timezone detection, add this to your `wp-config.php`:
+
+```php
+define( 'ICDS_BROWSER_TIMEZONE', true );
+```
+
+When enabled, the plugin sets a cookie named `icds_tz` on the user's browser. The cookie contains the IANA timezone identifier (e.g., `America/New_York`, `Europe/London`). This cookie is re-evaluated on each page load.
+
+**Timezone resolution order**
+
+The plugin determines the viewer's timezone in this order:
+
+1. Explicit override (function argument or form field specification)
+2. Authenticated user's timezone (from their CRM profile)
+3. Browser timezone (if `ICDS_BROWSER_TIMEZONE` is enabled)
+4. Site timezone (WordPress setting)
+
+**Breaking changes from previous versions**
+
+- The `ICDS_DATETIME_MODE` setting has been removed. Datetime behavior is now automatically detected from the entity attribute metadata.
+- Datetime conversion now applies only to fields with `UserLocal` behavior. Other behaviors (TimeZoneIndependent, DateOnly) are never converted.
+
 ## About
 
 You can configure the logging verbosity on the About tab.
