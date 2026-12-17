@@ -105,13 +105,13 @@ Create an **Automated cloud flow** with the following steps.
 - **Filter rows**:
 
   ```
-  startswith(alexacrm_siteurl, '@{triggerOutputs()?['body/alexacrm_site']}')
+  (alexacrm_siteurl eq '@{triggerOutputs()?['body/alexacrm_site']}' or alexacrm_siteurl eq '@{triggerOutputs()?['body/alexacrm_site']}/')
   ```
 
 - **Sort By**: `alexacrm_siteurl asc`
 - **Row count**: 1
 
-The submission's **Site** column (`alexacrm_site`) holds the URL of the WordPress site that sent it, without a trailing slash. `startswith` matches the **URL** of the WordPress Sites record with or without a trailing slash. Sorting by URL makes the exact match come first on multisite installs, where several site URLs can share the same beginning. If you have only one WordPress site, you can filter on `alexacrm_isdefault eq true` instead.
+The submission's **Site** column (`alexacrm_site`) holds the URL of the WordPress site that sent it, without a trailing slash. The filter matches only that URL, with or without a trailing slash. Before continuing, add a **Condition** that checks `empty(outputs('Get_site')?['body/value'])`: if true, terminate the flow without calling the endpoint and correct the WordPress Sites record; otherwise, continue with the steps below. If you have only one WordPress site, you can filter on `alexacrm_isdefault eq true` instead.
 
 **3. Compose**: pick the site row. Rename the step to `Site`.
 
