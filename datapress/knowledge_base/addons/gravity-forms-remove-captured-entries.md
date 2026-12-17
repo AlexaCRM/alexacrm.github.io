@@ -66,7 +66,7 @@ The endpoint is `POST https://<your-site>/wp-json/datapress/v1/gf-entry` and tak
 The response is `{"entry_id": 123, "result": "deleted"}`, where `result` is `deleted`, `trashed` or `not_found`.
 
 :::warning
-A permanent delete also removes the files uploaded with the entry, its notes and its meta, and can't be undone. Form Capture attaches the files to the **WordPress Form Submission** row while it processes the submission, so remove entries only after the row is **Completed**. The flow below does that.
+A permanent delete also removes the files uploaded with the entry, its notes and its meta, and can't be undone. For forms with file uploads, first enable **Include file contents** in the [Universal Capture settings](/forms/universal-capture) and verify that the uploaded files are stored in Dataverse, not just linked to WordPress. Waiting for **Completed** alone is not sufficient for link-only capture. Enable permanent deletion only after verifying the file copies, and remove entries only after the row is **Completed**.
 :::
 
 If the entry is already gone, the endpoint returns `not_found` with HTTP 200, so running the flow again is safe.
