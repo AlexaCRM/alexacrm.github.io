@@ -82,7 +82,9 @@ curl -u 'admin:xxxx xxxx xxxx xxxx xxxx xxxx' \
 
 ## Step 2: Create the Power Automate flow
 
-Create an **Automated cloud flow** with the following steps.
+Create an **Automated cloud flow** with the following steps. The finished flow looks like this:
+
+![Power Automate flow that removes captured Gravity Forms entries](../img/gf-remove-entries-flow.png)
 
 **1. Trigger: When a row is added, modified or deleted (Microsoft Dataverse)**
 
