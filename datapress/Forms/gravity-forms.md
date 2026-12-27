@@ -56,6 +56,11 @@ Then click `Add New`, select the CRM table, choose the action type (create, upda
 <img src="/images/gf-mapping.png" width="600" alt="GF fields mapping"/>
 </div>
 
+### Multiple DataPress Feeds
+
+A Gravity Form can have more than one DataPress feed. 
+If a form has multiple feeds, it keeps the first feed active and **deactivates all other feeds** on that form. To use the other feeds again, review them and activate each one manually in the Gravity Forms feed settings.
+
 ### Universal Capture Action
 
 To use **Universal Capture** for asynchronous form submission:
