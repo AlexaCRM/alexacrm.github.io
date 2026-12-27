@@ -80,11 +80,13 @@ Choose which form types should have their submissions captured and configure the
 
 ### Supported Form Types
 
-- **HTML Forms** — HTML forms built with HTML and Twig
-- **Dataverse Forms** — Power Apps model-driven forms
-- **Elementor Forms** — Forms created with Elementor
-- **Gravity Forms** — Forms created with Gravity Forms plugin
-- **WPForms** — Forms created with WPForms plugin
+- **HTML Forms** — HTML forms built with HTML and Twig (`source.name`: `custom-forms`)
+- **Dataverse Forms** — Power Apps model-driven forms (`source.name`: `premium-forms`)
+- **Contact Form 7** — Forms created with Contact Form 7 plugin (`source.name`: `contact-form-7`)
+- **Elementor Forms** — Forms created with Elementor (`source.name`: `elementor`)
+- **Gravity Forms** — Forms created with Gravity Forms plugin (`source.name`: `gravityforms`)
+- **Ninja Forms** — Forms created with Ninja Forms plugin (`source.name`: `ninja-forms`)
+- **WPForms** — Forms created with WPForms plugin (`source.name`: `wpforms`)
 
 ### Capture Modes
 
@@ -241,12 +243,20 @@ Each form submission record captured contains the following information:
 }
 ```
 
+## Source Name
+`source.name` identifies the form plugin that produced the submission. It is the plugin's **slug** (the WordPress plugin directory name, without the path or the `.php` file), not the plugin file path.
+| Form plugin | `source.name` |
+|-------------|---------------|
+| Contact Form 7 | `contact-form-7` |
+| Custom Forms (HTML forms) | `custom-forms` |
+Use `source.name` to tell which plugin a submission came from when the same record structure is received from several form types.
+
 ## Submission Record Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
-| **source.name** | string | Plugin filename and path |
-| **source.version** | string | Plugin version number |
+| **source.name** | string | Plugin slug of the form plugin that produced the submission (for example `contact-form-7`, `custom-forms`). See [Source Name](#source-name). |
+| **source.version** | string | Version of the form plugin that produced the submission |
 | **form.id** | integer | Unique identifier for the form |
 | **form.name** | string | Human-readable form name |
 | **fields** | array | Array of submitted form fields |
